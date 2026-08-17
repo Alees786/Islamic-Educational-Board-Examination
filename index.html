@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nusrath Secondary School Randathani - Mark List Portal</title>
+<style>
+  :root{
+    --green-dark:#0f5132;
+    --green:#146c43;
+    --green-light:#1a7f4d;
+    --gold:#c9a227;
+    --bg:#f4f6f5;
+    --card-bg:#ffffff;
+    --text:#1c2b22;
+    --muted:#5c6b62;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    min-height:100vh;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background:linear-gradient(135deg,var(--green-dark),var(--green-light));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+  }
+  .card{
+    background:var(--card-bg);
+    border-radius:14px;
+    box-shadow:0 20px 45px rgba(0,0,0,0.25);
+    width:100%;
+    max-width:430px;
+    padding:36px 30px 30px;
+    text-align:center;
+    animation:fadeIn .4s ease-out;
+  }
+  @keyframes fadeIn{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);}}
+
+  .badge{
+    width:70px;height:70px;border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, var(--gold), #a3821c);
+    margin:0 auto 14px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:28px;color:#fff;font-weight:bold;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+  }
+  h1{
+    font-size:19px;
+    color:var(--green-dark);
+    margin:4px 0 2px;
+    line-height:1.3;
+  }
+  h2{
+    font-size:14px;
+    color:var(--gold);
+    letter-spacing:1px;
+    margin:2px 0 2px;
+    font-weight:700;
+    text-transform:uppercase;
+  }
+  h3{
+    font-size:13.5px;
+    color:var(--muted);
+    margin:2px 0 22px;
+    font-weight:600;
+  }
+  .field{
+    text-align:left;
+    margin-bottom:16px;
+  }
+  .field label{
+    display:block;
+    font-size:12.5px;
+    color:var(--muted);
+    margin-bottom:5px;
+    font-weight:600;
+  }
+  .field input{
+    width:100%;
+    padding:11px 13px;
+    border:1.5px solid #dfe4e1;
+    border-radius:8px;
+    font-size:15px;
+    outline:none;
+    transition:border-color .15s;
+  }
+  .field input:focus{
+    border-color:var(--green);
+  }
+  button.login-btn{
+    width:100%;
+    padding:12px;
+    background:var(--green);
+    color:#fff;
+    border:none;
+    border-radius:8px;
+    font-size:15px;
+    font-weight:700;
+    cursor:pointer;
+    margin-top:6px;
+    transition:background .15s;
+    letter-spacing:.4px;
+  }
+  button.login-btn:hover{ background:var(--green-dark); }
+  button.login-btn:disabled{ background:#9db8ab; cursor:not-allowed; }
+
+  .msg{
+    min-height:18px;
+    font-size:13px;
+    margin-top:12px;
+    color:#c0392b;
+    font-weight:600;
+  }
+
+  /* ---- Dashboard (after login) ---- */
+  .dashboard{
+    max-width:640px;
+  }
+  .dash-header{
+    margin-bottom:20px;
+  }
+  .class-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(120px,1fr));
+    gap:12px;
+    margin-top:10px;
+  }
+  .class-btn{
+    display:block;
+    background:#eef6f1;
+    border:1.5px solid #d7e8de;
+    border-radius:10px;
+    padding:16px 8px;
+    color:var(--green-dark);
+    text-decoration:none;
+    font-weight:700;
+    font-size:15px;
+    transition:all .15s;
+  }
+  .class-btn:hover{
+    background:var(--green);
+    color:#fff;
+    border-color:var(--green);
+    transform:translateY(-2px);
+  }
+  .logout-row{
+    margin-top:24px;
+    text-align:center;
+  }
+  .logout-btn{
+    background:none;
+    border:1.5px solid #cfd8d3;
+    color:var(--muted);
+    padding:8px 20px;
+    border-radius:8px;
+    font-size:13px;
+    cursor:pointer;
+    font-weight:600;
+  }
+  .logout-btn:hover{
+    border-color:#c0392b;
+    color:#c0392b;
+  }
+  .welcome-user{
+    font-size:13px;
+    color:var(--muted);
+    margin-bottom:6px;
+  }
+  .hidden{ display:none; }
+  .spinner{
+    display:inline-block;width:14px;height:14px;
+    border:2px solid #fff;border-top-color:transparent;
+    border-radius:50%;animation:spin .7s linear infinite;
+    vertical-align:middle;margin-right:6px;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+</style>
+</head>
+<body>
+
+  <!-- ============== LOGIN CARD ============== -->
+  <div class="card" id="loginCard">
+    <div class="badge">☪</div>
+    <h1>Nusrath Secondary School Randathani</h1>
+    <h2>Islamic Educational Board</h2>
+    <h3>First Term Examination 2026-27</h3>
+
+    <form id="loginForm">
+      <div class="field">
+        <label for="username">Username</label>
+        <input type="text" id="username" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="login-btn" id="loginBtn">Login</button>
+      <div class="msg" id="loginMsg"></div>
+    </form>
+  </div>
+
+  <!-- ============== DASHBOARD CARD (hidden until login) ============== -->
+  <div class="card dashboard hidden" id="dashboardCard">
+    <div class="dash-header">
+      <div class="badge">☪</div>
+      <h1>Nusrath Secondary School Randathani</h1>
+      <h2>Islamic Educational Board</h2>
+      <h3>First Term Examination 2026-27</h3>
+      <div class="welcome-user" id="welcomeUser"></div>
+    </div>
+
+    <div class="class-grid" id="classGrid"></div>
+
+    <div class="logout-row">
+      <button class="logout-btn" id="logoutBtn">Logout</button>
+    </div>
+  </div>
+
+<script>
+/* =========================================================================
+   CONFIGURATION
+   ========================================================================= */
+
+// Google Sheet that stores Username (col A) / Password (col B) — row 1 = header.
+// Sheet MUST be shared as "Anyone with the link - Viewer" for this to work.
+const CREDENTIALS_SHEET_ID = "1nrnvWM-8zK_RpSunfYyWtCD3dahD5lak3reGJRJRcgI";
+const CREDENTIALS_GID = "0"; // change if the Username/Password data is on a different tab (check the gid= in the sheet URL)
+const CREDENTIALS_CSV_URL =
+  `https://docs.google.com/spreadsheets/d/${CREDENTIALS_SHEET_ID}/export?format=csv&gid=${CREDENTIALS_GID}`;
+
+// ---- Class -> Google Sheet link map -------------------------------------
+// Replace each empty string "" below with the published/shareable Google
+// Sheet link for that class's consolidated mark list.
+const CLASS_LINKS = {
+  "1A":  "", // TODO: paste 1A mark list sheet link here
+  "1B":  "", // TODO: paste 1B mark list sheet link here
+  "2A":  "", // TODO: paste 2A mark list sheet link here
+  "2B":  "", // TODO: paste 2B mark list sheet link here
+  "3A":  "", // TODO: paste 3A mark list sheet link here
+  "3B":  "", // TODO: paste 3B mark list sheet link here
+  "4A":  "", // TODO: paste 4A mark list sheet link here
+  "4B":  "", // TODO: paste 4B mark list sheet link here
+  "5A":  "", // TODO: paste 5A mark list sheet link here
+  "5B":  "", // TODO: paste 5B mark list sheet link here
+  "6A":  "", // TODO: paste 6A mark list sheet link here
+  "7A":  "", // TODO: paste 7A mark list sheet link here
+  "7B":  "", // TODO: paste 7B mark list sheet link here
+  "8A":  "", // TODO: paste 8A mark list sheet link here
+  "8B":  "", // TODO: paste 8B mark list sheet link here
+  "9A":  "", // TODO: paste 9A mark list sheet link here
+  "9B":  "", // TODO: paste 9B mark list sheet link here
+  "10A": "", // TODO: paste 10A mark list sheet link here
+  "10B": "", // TODO: paste 10B mark list sheet link here
+};
+
+/* =========================================================================
+   LOGIN LOGIC
+   ========================================================================= */
+
+function parseCSV(text) {
+  // simple CSV parser good enough for plain username/password rows
+  return text
+    .trim()
+    .split(/\r?\n/)
+    .map(line => line.split(",").map(cell => cell.trim().replace(/^"|"$/g, "")));
+}
+
+async function fetchCredentials() {
+  const res = await fetch(CREDENTIALS_CSV_URL, { cache: "no-store" });
+  if (!res.ok) throw new Error("Could not load credentials sheet (" + res.status + ")");
+  const text = await res.text();
+  const rows = parseCSV(text);
+  // assume row 0 is header: Username, Password
+  return rows.slice(1).filter(r => r.length >= 2 && r[0] !== "");
+}
+
+const loginForm = document.getElementById("loginForm");
+const loginBtn = document.getElementById("loginBtn");
+const loginMsg = document.getElementById("loginMsg");
+const loginCard = document.getElementById("loginCard");
+const dashboardCard = document.getElementById("dashboardCard");
+const welcomeUser = document.getElementById("welcomeUser");
+const classGrid = document.getElementById("classGrid");
+const logoutBtn = document.getElementById("logoutBtn");
+
+loginForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const username = document.getElementById("username").value.trim();
+  const password = document.getElementById("password").value.trim();
+
+  loginMsg.textContent = "";
+  loginBtn.disabled = true;
+  loginBtn.innerHTML = '<span class="spinner"></span>Checking...';
+
+  try {
+    const rows = await fetchCredentials();
+    const match = rows.some(r => r[0] === username && r[1] === password);
+
+    if (match) {
+      sessionStorage.setItem("nsr_logged_in", "1");
+      sessionStorage.setItem("nsr_username", username);
+      showDashboard(username);
+    } else {
+      loginMsg.textContent = "Invalid username or password.";
+    }
+  } catch (err) {
+    loginMsg.textContent = "Unable to verify login. Please check your internet connection.";
+    console.error(err);
+  } finally {
+    loginBtn.disabled = false;
+    loginBtn.textContent = "Login";
+  }
+});
+
+logoutBtn.addEventListener("click", () => {
+  sessionStorage.removeItem("nsr_logged_in");
+  sessionStorage.removeItem("nsr_username");
+  dashboardCard.classList.add("hidden");
+  loginCard.classList.remove("hidden");
+  loginForm.reset();
+});
+
+function buildClassGrid() {
+  classGrid.innerHTML = "";
+  Object.keys(CLASS_LINKS).forEach(cls => {
+    const link = CLASS_LINKS[cls];
+    const a = document.createElement("a");
+    a.className = "class-btn";
+    a.textContent = cls;
+    if (link) {
+      a.href = link;
+      a.target = "_blank";
+      a.rel = "noopener";
+    } else {
+      a.href = "#";
+      a.style.opacity = "0.5";
+      a.style.cursor = "not-allowed";
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        alert("Link for class " + cls + " has not been added yet.");
+      });
+    }
+    classGrid.appendChild(a);
+  });
+}
+
+function showDashboard(username) {
+  loginCard.classList.add("hidden");
+  dashboardCard.classList.remove("hidden");
+  welcomeUser.textContent = "Logged in as: " + username;
+  buildClassGrid();
+}
+
+// Restore session on page reload
+window.addEventListener("DOMContentLoaded", () => {
+  if (sessionStorage.getItem("nsr_logged_in") === "1") {
+    showDashboard(sessionStorage.getItem("nsr_username") || "");
+  }
+});
+</script>
+
+</body>
+</html>
