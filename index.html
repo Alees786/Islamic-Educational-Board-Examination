@@ -223,8 +223,7 @@
    CONFIGURATION
    ========================================================================= */
 
-// Google Sheet that stores Username (col A) / Password (col B) — row 1 = header.
-// Sheet MUST be shared as "Anyone with the link - Viewer" for this to work.
+
 const CREDENTIALS_SHEET_ID = "1nrnvWM-8zK_RpSunfYyWtCD3dahD5lak3reGJRJRcgI";
 const CREDENTIALS_GID = "0"; // change if the Username/Password data is on a different tab (check the gid= in the sheet URL)
 const CREDENTIALS_CSV_URL =
@@ -234,25 +233,25 @@ const CREDENTIALS_CSV_URL =
 // Replace each empty string "" below with the published/shareable Google
 // Sheet link for that class's consolidated mark list.
 const CLASS_LINKS = {
-  "1A":  "", // TODO: paste 1A mark list sheet link here
-  "1B":  "", // TODO: paste 1B mark list sheet link here
-  "2A":  "", // TODO: paste 2A mark list sheet link here
-  "2B":  "", // TODO: paste 2B mark list sheet link here
-  "3A":  "", // TODO: paste 3A mark list sheet link here
-  "3B":  "", // TODO: paste 3B mark list sheet link here
-  "4A":  "", // TODO: paste 4A mark list sheet link here
-  "4B":  "", // TODO: paste 4B mark list sheet link here
-  "5A":  "", // TODO: paste 5A mark list sheet link here
-  "5B":  "", // TODO: paste 5B mark list sheet link here
-  "6A":  "", // TODO: paste 6A mark list sheet link here
-  "7A":  "", // TODO: paste 7A mark list sheet link here
-  "7B":  "", // TODO: paste 7B mark list sheet link here
-  "8A":  "", // TODO: paste 8A mark list sheet link here
-  "8B":  "", // TODO: paste 8B mark list sheet link here
-  "9A":  "", // TODO: paste 9A mark list sheet link here
-  "9B":  "", // TODO: paste 9B mark list sheet link here
-  "10A": "", // TODO: paste 10A mark list sheet link here
-  "10B": "", // TODO: paste 10B mark list sheet link here
+  "1A":  "https://docs.google.com/spreadsheets/d/14mOJR6SBEPJ1w7Dk7Q_uSu-PDg6H5IlvhmdgSGmTSL8/edit?usp=sharing", // TODO: paste 1A mark list sheet link here
+  "1B":  "https://docs.google.com/spreadsheets/d/1U5dsKNaxqOyD8AFKhyVM4pXh9ThSeRQLpYU1VfUxy-s/edit?usp=sharing", // TODO: paste 1B mark list sheet link here
+  "2A":  "https://docs.google.com/spreadsheets/d/1_qRf6hKYO58aPbs_BIV8OmPexa2GZz7djRm9RQ4fxnE/edit?usp=sharing", // TODO: paste 2A mark list sheet link here
+  "2B":  "https://docs.google.com/spreadsheets/d/1B0lFXzw6bMEZ8VyA0yfO9sGgylYp_vq7NvSMhOHMxAc/edit?usp=sharing", // TODO: paste 2B mark list sheet link here
+  "3A":  "https://docs.google.com/spreadsheets/d/12NjdYFkXNtpiQnQrF_iY7sZUnJtp3Zjses_mgD_2-Q0/edit?usp=sharing", // TODO: paste 3A mark list sheet link here
+  "3B":  "https://docs.google.com/spreadsheets/d/1cGGWuYJ2rVl6McXlPgiMVy-ZCEyeapf3oHwZjTeRk38/edit?usp=sharing", // TODO: paste 3B mark list sheet link here
+  "4A":  "https://docs.google.com/spreadsheets/d/1GVdRqcBRo9PYlWDJqubbcUntppihI_DDQyV00sTA980/edit?usp=sharing", // TODO: paste 4A mark list sheet link here
+  "4B":  "https://docs.google.com/spreadsheets/d/16vk-xQQXKlKo2XEvouErJh8M8LvIR_-5zXajB8sRYoM/edit?usp=sharing", // TODO: paste 4B mark list sheet link here
+  "5A":  "https://docs.google.com/spreadsheets/d/1DEiPG3cXOdirsRQnpSm5WSz8SS_O2DlTa7gzi4huMr4/edit?usp=sharing", // TODO: paste 5A mark list sheet link here
+  "5B":  "https://docs.google.com/spreadsheets/d/1L3u6iNUbp5Jcmduy5KqBQ5aELjVB1D8vb9bLdGEOD_Q/edit?usp=sharing", // TODO: paste 5B mark list sheet link here
+  "6A":  "https://docs.google.com/spreadsheets/d/1p6jd7SCYKvNpHA_U3tUBOSEkLnwZDJAHt6W2AaILcgg/edit?usp=sharing", // TODO: paste 6A mark list sheet link here
+  "7A":  "https://docs.google.com/spreadsheets/d/1rTpFL5RozQcRVhc0s3oHYMSFAFC3GBLSYLHSOaPNKVA/edit?usp=sharing", // TODO: paste 7A mark list sheet link here
+  "7B":  "https://docs.google.com/spreadsheets/d/18D59fte8_tZinIp5jEobAa-E9ZyHEgWw7FYnFkZAgtI/edit?usp=sharing", // TODO: paste 7B mark list sheet link here
+  "8A":  "https://docs.google.com/spreadsheets/d/1Cci97UTGb8RFFh9AOyri7qDa21YDID-u30sH28_F8I8/edit?usp=sharing", // TODO: paste 8A mark list sheet link here
+  "8B":  "https://docs.google.com/spreadsheets/d/1mLV09gSvEidLBkVW_lmf5a74sq5RLeNU-xBOTRKOv2A/edit?usp=sharing", // TODO: paste 8B mark list sheet link here
+  "9A":  "https://docs.google.com/spreadsheets/d/1l9XGc-bUKx1UMVamc7W5LSnFHHdDRP9TpHyNovErhcg/edit?usp=sharing", // TODO: paste 9A mark list sheet link here
+  "9B":  "https://docs.google.com/spreadsheets/d/1RZncy_BiTqTZnpHfCjqTczZX_kMlkQbyflMoGZgMAv4/edit?usp=sharing", // TODO: paste 9B mark list sheet link here
+  "10A": "https://docs.google.com/spreadsheets/d/1VnOksfryVLYe9tcQFp8KE6yhz9WsUNyBOxBZkQr7sFQ/edit?usp=sharing", // TODO: paste 10A mark list sheet link here
+  "10B": "https://docs.google.com/spreadsheets/d/11kzJm_vt6IVpVmtSMF5NwPtI5XywnsGMnf1NpxcRCMA/edit?usp=sharing", // TODO: paste 10B mark list sheet link here
 };
 
 /* =========================================================================
